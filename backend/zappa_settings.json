@@ -1,0 +1,19 @@
+{
+    "dev": {
+      "aws_region": "ap-south-1",
+      "django_settings": "core.settings",
+      "app_function": "core.wsgi.application",
+      "exclude": ["boto3", "dateutil", "botocore", "s3transfer", "concurrent"],
+      "profile_name": "whizzc-dev",
+      "project_name": "sprint-flow",
+      "runtime": "python3.12",
+      "s3_bucket": "zappa-z1cpgimsz",
+      "keep_warm": true,
+      "events": [
+        {
+          "function": "api.scheduled.send_daily_task_update_reminders",
+          "expression": "cron(30 3 * * ? *)"
+        }
+      ]
+    }
+}
